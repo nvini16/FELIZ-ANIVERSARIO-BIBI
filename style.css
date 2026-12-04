@@ -1,0 +1,35 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+  body { background: white; overflow: hidden; height: 100vh; }
+
+  /* TELA INICIAL */
+  #tela-inicial {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+  }
+  #btn-surpresa {
+    padding: 18px 45px; font-size: 22px; border: none; border-radius: 50px;
+    background: #ff5a8a; color: white; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255,90,138,.4);
+  }
+  #btn-surpresa:active { transform: scale(0.95); }
+
+  /* PALCO ONDE TUDO APARECE */
+  #palco { display: none; height: 100vh; position: relative; overflow: hidden; }
+
+  .cena {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 20px;
+    transform: translateY(100%); /* começa embaixo */
+    transition: transform 0.8s ease;
+  }
+  .cena.ativa { transform: translateY(0); }
+  .cena.saindo { transform: translateY(-100%); } /* sobe e some */
+
+  #titulo { font-size: 42px; color: #ff5a8a; font-weight: bold; line-height: 1.2; }
+  .foto { max-width: 90%; max-height: 80vh; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,.2); object-fit: cover; }
+  #texto-final { font-size: 26px; line-height: 1.5; color: #333; max-width: 600px; }
+
+  /* CONFETES */
+  .confete { position: absolute; top: -10px; width: 10px; height: 18px; animation: cair linear forwards; }
+  @keyframes cair {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
