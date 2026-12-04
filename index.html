@@ -73,11 +73,37 @@
   // TROQUE PELOS NOMES DAS TUAS FOTOS
   // Deixa as fotos na mesma pasta que esse arquivo
   const fotos = [
-    "foto1.jpg",
-    "foto2.jpg",
-    "foto3.jpg",
-    "foto4.jpg"
-  ];
+  "foto1.jpg",
+  "foto2.jpg",
+  "foto3.jpg",
+  "foto4.jpg",
+  "foto5.jpg",
+  "foto6.jpg",
+  "foto7.jpg",
+  "foto8.jpg",
+  "foto9.jpg",
+  "foto10.jpg",
+  "foto11.jpg",
+  "foto12.jpg",
+  "foto13.jpg",
+  "foto14.jpg",
+  "foto15.jpg",
+  "foto16.jpg",
+  "foto17.jpg",
+  "foto18.jpg",
+  "foto19.jpg",
+  "foto20.jpg",
+  "foto21.jpg",
+  "foto22.jpg",
+  "foto23.jpg",
+  "foto24.jpg",
+  "foto25.jpg",
+  "foto26.jpg",
+  "foto27.jpg",
+  "foto28.jpg",
+  "foto29.jpg",
+  "foto30.jpg"
+];
   // =====================================================
 
   const btn = document.getElementById('btn-surpresa');
@@ -100,7 +126,12 @@
   const todasCenas = document.querySelectorAll('.cena');
 
   function mostrarCena(i) {
-    if (i >= todasCenas.length) return;
+    // Se acabou, volta pra PRIMEIRA FOTO (índice 1), não pro título
+    if (i >= todasCenas.length) {
+      prepararLoopFotos();
+      mostrarCena(1);
+      return;
+    }
     const cena = todasCenas[i];
     cena.classList.add('ativa');
 
@@ -119,6 +150,15 @@
         mostrarCena(i + 1);
       }, 800); // tempo da animação de subir
     }, tempo);
+  }
+
+  // NOVO: reseta só fotos + texto final, deixa o título fora do loop
+  function prepararLoopFotos() {
+    todasCenas.forEach((c, index) => {
+      if (index === 0) return; // pula o título, ele não volta mais
+      c.classList.remove('ativa', 'saindo');
+      c.style.display = '';
+    });
   }
 
   function soltarConfetes() {
