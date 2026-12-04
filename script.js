@@ -29,6 +29,11 @@ const equalizerEl = playerVertical.querySelector('.equalizer');
 const labelPlayer = document.getElementById('label-player');
 
 musicaEl.src = MUSICA_SRC;
+musicaEl.addEventListener('error', () => {
+  console.error('Erro ao carregar o áudio:', musicaEl.src, musicaEl.error);
+  labelPlayer.textContent = 'Sem áudio';
+  sincronizarEstadoMusica(false);
+});
 labelPlayer.textContent = NOME_FAIXA;
 
 let musicaHabilitada = true;
