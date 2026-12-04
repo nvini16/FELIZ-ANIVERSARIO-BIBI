@@ -4,27 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="style.css">
-<title>Surpresa pra Bibi</title>
+<title>FELIZ ANIVERSSÁRIO BIBI!</title>
 </head>
 <body>
 
+<audio id="musica-fundo" loop preload="auto"></audio>
+
 <!-- 1. TELA BRANCA -->
 <div id="tela-inicial">
-  <button id="btn-surpresa">surpresa</button>
+  <div class="acoes-iniciais">
+    <button id="btn-surpresa">surpresa</button>
+    <button id="btn-musica" type="button" aria-pressed="false">
+      <span class="icone-musica">🎵</span>
+      <span class="texto-musica">Música: Ligada</span>
+    </button>
+  </div>
 </div>
 
 <!-- 2. PALCO -->
 <div id="palco">
+  <!-- DEGRADÊS TOPO E BASE -->
+  <div class="degrade-top"></div>
+  <div class="degrade-bottom"></div>
+
+  <!-- PLAYER VERTICAL (LADO ESQUERDO) -->
+  <aside id="player-vertical" aria-label="Controle de música">
+    <button id="btn-player-toggle" type="button" title="Pausar ou tocar música">⏸</button>
+    <div class="equalizer" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span id="label-player">Bibi</span>
+  </aside>
+
+  <!-- FEEDBACK DE PROGRESSO (LADO DIREITO) -->
+  <div id="progresso-container" aria-hidden="true"></div>
+
   <!-- TÍTULO - TROCA AQUI -->
   <div class="cena" id="cena-titulo">
-    <h1 id="titulo">TROQUE AQUI O TÍTULO<br>Feliz Aniversário, Bibi!</h1>
+    <h1 id="titulo">Feliz Aniversário, Bibi! 💖
+      <br>
+      <span style="font-size: 22px; font-weight: normal; color: #555;">
+        23 momentos que fizeram de você quem você é hoje
+      </span>
+    </h1>
   </div>
 
   <!-- FOTOS - VÃO SER CRIADAS PELO JS -->
 
   <!-- TEXTO FINAL - TROCA AQUI -->
   <div class="cena" id="cena-final">
-    <p id="texto-final">TROQUE AQUI O TEXTO FINAL<br><br>Escreve aqui a mensagem final pra Bibi...</p>
+    <p id="texto-final">Feliz 28 anos, Bibi! 💖
+      <br>
+      <br>
+      Cada um desses 23 momentos mostra um pouco da força, da luz e da verdade que fazem de você quem você é hoje. Que este novo ano chegue cheio de paz, realizações e motivos de sobra para você se orgulhar do seu caminho.
+    </p>
   </div>
 </div>
 

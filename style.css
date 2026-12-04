@@ -1,35 +1,293 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { background: white; overflow: hidden; height: 100vh; }
+body { background: white; overflow: hidden; height: 100vh; }
 
-  /* TELA INICIAL */
-  #tela-inicial {
-    height: 100vh; display: flex; align-items: center; justify-content: center;
+/* TELA INICIAL */
+#tela-inicial {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+.acoes-iniciais {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* BOTÃO PULSANDO COMO CORAÇÃO */
+#btn-surpresa {
+  padding: 18px 45px;
+  font-size: 22px;
+  border: none;
+  border-radius: 50px;
+  background: #ff5a8a;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255, 90, 138, 0.45);
+  animation: pulsarCoracao 1.3s infinite ease-in-out;
+}
+
+#btn-surpresa:disabled {
+  pointer-events: none;
+  animation: none;
+  transform: scale(1.06);
+}
+
+/* BOTÃO DE MÚSICA ESTILIZADO EMBAIXO DO BOTÃO DE SURPRESA */
+#btn-musica {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff5a8a;
+  background: #fff5f8;
+  border: 1.5px solid rgba(255, 90, 138, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 90, 138, 0.14);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+#btn-musica:hover {
+  background: #ffe8ef;
+  transform: translateY(-1px);
+}
+#btn-musica.mutada {
+  color: #777;
+  background: #f5f5f5;
+  border-color: #ddd;
+  box-shadow: none;
+}
+
+@keyframes pulsarCoracao {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(255, 90, 138, 0.4);
   }
-  #btn-surpresa {
-    padding: 18px 45px; font-size: 22px; border: none; border-radius: 50px;
-    background: #ff5a8a; color: white; cursor: pointer;
-    box-shadow: 0 10px 25px rgba(255,90,138,.4);
+  14% {
+    transform: scale(1.14);
+    box-shadow: 0 14px 32px rgba(255, 90, 138, 0.6);
   }
-  #btn-surpresa:active { transform: scale(0.95); }
-
-  /* PALCO ONDE TUDO APARECE */
-  #palco { display: none; height: 100vh; position: relative; overflow: hidden; }
-
-  .cena {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    text-align: center; padding: 20px;
-    transform: translateY(100%); /* começa embaixo */
-    transition: transform 0.8s ease;
+  28% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(255, 90, 138, 0.4);
   }
-  .cena.ativa { transform: translateY(0); }
-  .cena.saindo { transform: translateY(-100%); } /* sobe e some */
-
-  #titulo { font-size: 42px; color: #ff5a8a; font-weight: bold; line-height: 1.2; }
-  .foto { max-width: 90%; max-height: 80vh; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,.2); object-fit: cover; }
-  #texto-final { font-size: 26px; line-height: 1.5; color: #333; max-width: 600px; }
-
-  /* CONFETES */
-  .confete { position: absolute; top: -10px; width: 10px; height: 18px; animation: cair linear forwards; }
-  @keyframes cair {
-    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  42% {
+    transform: scale(1.1);
+    box-shadow: 0 12px 28px rgba(255, 90, 138, 0.55);
   }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(255, 90, 138, 0.4);
+  }
+}
+
+/* CORAÇÕEZINHOS AO CLICAR */
+.coracaozinho {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  z-index: 30;
+  user-select: none;
+  animation: subirCoracao var(--duracao, 1.4s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes subirCoracao {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateX(0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, -180px)) scale(1.25) rotate(var(--rot, 20deg));
+  }
+}
+
+/* PALCO ONDE TUDO APARECE */
+#palco { display: none; height: 100vh; position: relative; overflow: hidden; background: #fff; }
+
+/* PLAYER VERTICAL NO LADO ESQUERDO */
+#player-vertical {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 90, 138, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#player-vertical.visivel {
+  opacity: 1;
+}
+#btn-player-toggle {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #ff5a8a;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(255, 90, 138, 0.35);
+  transition: transform 0.2s ease;
+}
+#btn-player-toggle:active {
+  transform: scale(0.92);
+}
+
+.equalizer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.equalizer span {
+  width: 14px;
+  height: 4px;
+  border-radius: 99px;
+  background: #ff5a8a;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.equalizer.tocando span:nth-child(1) { animation: ondaBarra 0.85s infinite ease-in-out 0s; }
+.equalizer.tocando span:nth-child(2) { animation: ondaBarra 0.7s infinite ease-in-out 0.15s; }
+.equalizer.tocando span:nth-child(3) { animation: ondaBarra 0.95s infinite ease-in-out 0.3s; }
+.equalizer.tocando span:nth-child(4) { animation: ondaBarra 0.75s infinite ease-in-out 0.45s; }
+
+.equalizer:not(.tocando) span {
+  transform: scaleX(0.45);
+  opacity: 0.45;
+}
+
+@keyframes ondaBarra {
+  0%, 100% { transform: scaleX(0.45); }
+  50% { transform: scaleX(1.2); }
+}
+
+#label-player {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #555;
+  user-select: none;
+}
+
+/* DEGRADÊS ESCUROS TOP E BOTTOM */
+.degrade-top,
+.degrade-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 16vh;
+  pointer-events: none;
+  z-index: 15;
+}
+.degrade-top {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.137), rgba(0, 0, 0, 0));
+}
+.degrade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.137), rgba(0, 0, 0, 0));
+}
+
+/* FEEDBACK DE PROGRESSO NO LADO DIREITO */
+#progresso-container {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#progresso-container.visivel {
+  opacity: 1;
+}
+.prog-item {
+  width: 4px;
+  height: 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  position: relative;
+}
+.prog-fill {
+  width: 100%;
+  height: 0%;
+  background: #ff5a8a;
+  border-radius: 99px;
+}
+.prog-item.concluido .prog-fill {
+  height: 100%;
+}
+
+/* CENAS E MOVIMENTO */
+.cena {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+  z-index: 5;
+}
+.cena.ativa {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Saída devagar subindo */
+.cena.saindo {
+  opacity: 0;
+  transform: translateY(-45%);
+  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 1.3s ease;
+}
+
+/* AMPLIAÇÃO SUAVE DA FOTO NO CENTRO */
+.foto {
+  max-width: 86%;
+  max-height: 78vh;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+  object-fit: cover;
+  transform: scale(0.92);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cena.ativa .foto {
+  transform: scale(1.06);
+}
+.cena.saindo .foto {
+  transform: scale(1.1);
+  transition: transform 1.3s ease;
+}
+
+#titulo { font-size: 42px; color: #ff5a8a; font-weight: bold; line-height: 1.2; position: relative; z-index: 6; }
+#texto-final { font-size: 26px; line-height: 1.5; color: #333; max-width: 600px; position: relative; z-index: 6; }
+
+/* CONFETES */
+.confete { position: absolute; top: -10px; width: 10px; height: 18px; animation: cair linear forwards; z-index: 25; }
+@keyframes cair {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
